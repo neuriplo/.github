@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Neuriplo platform documentation
+    url: https://neuriplo.github.io/neuriplo-platform/
+    about: Architecture, contracts, roadmap, and runbooks.
+  - name: Report a security vulnerability
+    url: https://github.com/neuriplo/neuriplo-platform/security/advisories/new
+    about: Report vulnerabilities privately through GitHub Security Advisories.
