@@ -19,20 +19,53 @@ UI, and KServe V2 client and runtime.
 
 ```mermaid
 flowchart TD
-  User[User] --> Infer[neuriplo-infer]
-  User --> UI[neuriplo-ui]
-  UI --> Infer
-  Track[neuriplo-track] --> Infer
-  Infer --> Tasks[neuriplo-tasks]
-  Infer --> Core[neuriplo]
-  Infer --> Client[neuriplo-kserve-client]
-  Client --> Runtime[neuriplo-kserve-runtime]
-  Runtime --> Tasks
-  Runtime --> Core
-  Core --> Nert[nert]
-  Platform[neuriplo-platform] -. governs contracts and versions .-> Tasks
-  Platform -. governs contracts and versions .-> Core
-  Platform -. governs contracts and versions .-> Runtime
+  User([User])
+
+  subgraph Apps[Applications]
+    UI["neuriplo-ui<br/>browser operator UI"]
+    Infer["neuriplo-infer<br/>local and remote inference"]
+    Track["neuriplo-track<br/>video tracking"]
+  end
+
+  subgraph Remote[Remote serving]
+    Client["neuriplo-kserve-client<br/>KServe V2 client"]
+    Runtime["neuriplo-kserve-runtime<br/>batching, scheduling, multi-GPU"]
+  end
+
+  subgraph Local[Local execution, in-process]
+    Tasks["neuriplo-tasks<br/>task contracts, pre- and postprocessing"]
+    Core["neuriplo<br/>backend abstraction"]
+    Nert["nert<br/>ONNX runtime (experimental)"]
+  end
+
+  Video["videocapture<br/>(optional, external: olibartfast)"]
+  Platform[["neuriplo-platform<br/>contracts, versions, evidence"]]
+
+  User --> UI
+  User --> Infer
+  User --> Track
+  UI -->|local API| Infer
+
+  Infer -->|local path| Core
+  Infer -->|remote path| Client
+  Infer --> Tasks
+  Infer -.->|optional| Video
+  Track --> Tasks
+  Track --> Core
+
+  Client ==>|"HTTP / gRPC"| Runtime
+  Runtime -->|server-side| Tasks
+  Runtime -->|server-side| Core
+  Core --> Nert
+
+  Platform -.->|governs| Apps
+  Platform -.-> Remote
+  Platform -.-> Local
+
+  classDef external stroke-dasharray: 4 3
+  classDef experimental stroke-dasharray: 2 2
+  class Video external
+  class Nert experimental
 ```
 
 ## Repositories
