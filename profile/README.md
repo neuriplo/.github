@@ -2,7 +2,7 @@
 
 GPU-first AI inference serving ecosystem: task contracts, backend execution,
 first-party inference runtime, local and remote applications, browser operator
-UI, KServe V2 client and runtime, and video/image sources.
+UI, and KServe V2 client and runtime.
 
 ## Start Here
 
@@ -25,7 +25,6 @@ flowchart TD
   Track[neuriplo-track] --> Infer
   Infer --> Tasks[neuriplo-tasks]
   Infer --> Core[neuriplo]
-  Infer --> Capture[videocapture]
   Infer --> Client[neuriplo-kserve-client]
   Client --> Runtime[neuriplo-kserve-runtime]
   Runtime --> Tasks
