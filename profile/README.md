@@ -35,10 +35,10 @@ flowchart TD
   subgraph Local[Local execution, in-process]
     Tasks["neuriplo-tasks<br/>task contracts, pre- and postprocessing"]
     Core["neuriplo<br/>backend abstraction"]
-    Nert["nert<br/>ONNX runtime (experimental)"]
+    Nert["nert<br/>ONNX runtime, experimental"]
   end
 
-  Video["videocapture<br/>(optional, external: olibartfast)"]
+  Capture["videocapture<br/>optional external (olibartfast)"]
   Platform[["neuriplo-platform<br/>contracts, versions, evidence"]]
 
   User --> UI
@@ -49,11 +49,11 @@ flowchart TD
   Infer -->|local path| Core
   Infer -->|remote path| Client
   Infer --> Tasks
-  Infer -.->|optional| Video
+  Infer -.->|optional| Capture
   Track --> Tasks
   Track --> Core
 
-  Client ==>|"HTTP / gRPC"| Runtime
+  Client ==>|HTTP / gRPC| Runtime
   Runtime -->|server-side| Tasks
   Runtime -->|server-side| Core
   Core --> Nert
@@ -61,11 +61,7 @@ flowchart TD
   Platform -.->|governs| Apps
   Platform -.-> Remote
   Platform -.-> Local
-
-  classDef external stroke-dasharray: 4 3
-  classDef experimental stroke-dasharray: 2 2
-  class Video external
-  class Nert experimental
+```
 ```
 
 ## Repositories
