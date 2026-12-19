@@ -62,7 +62,6 @@ flowchart TD
   Platform -.-> Remote
   Platform -.-> Local
 ```
-```
 
 ## Repositories
 
