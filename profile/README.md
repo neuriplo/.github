@@ -26,5 +26,3 @@ UI, KServe V2 client and runtime, and video/image sources.
 | [neuriplo-kserve-runtime](https://github.com/neuriplo/neuriplo-kserve-runtime) | KServe-compatible serving runtime |
 | [neuriplo-track](https://github.com/neuriplo/neuriplo-track) | Tracking application built on the Neuriplo stack |
 
-The `videocapture` source layer and `tritonic` Triton deployment examples remain
-maintained under the `olibartfast` account.
