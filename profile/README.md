@@ -38,7 +38,6 @@ flowchart TD
     Nert["nert<br/>ONNX runtime, experimental"]
   end
 
-  Capture["videocapture<br/>optional external (olibartfast)"]
   Platform[["neuriplo-platform<br/>contracts, versions, evidence"]]
 
   User --> UI
@@ -49,7 +48,6 @@ flowchart TD
   Infer -->|local path| Core
   Infer -->|remote path| Client
   Infer --> Tasks
-  Infer -.->|optional| Capture
   Track --> Tasks
   Track --> Core
 
